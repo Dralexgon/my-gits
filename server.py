@@ -293,7 +293,8 @@ class Handler(SimpleHTTPRequestHandler):
         if not self._host_ok():
             return self._json({"error": "bad host"}, 403)
         origin = self.headers.get("Origin")
-        if origin and urlparse(origin).netloc != self.headers.get("Host"):
+        # Through the websites hub (nginx at <hub>/my-gits/): the page's address is in X-Forwarded-Host
+        if origin and urlparse(origin).netloc not in {self.headers.get("Host"), self.headers.get("X-Forwarded-Host")}:
             return self._json({"error": "bad origin"}, 403)
         if self.headers.get("Content-Type") != "application/json":
             return self._json({"error": "json only"}, 415)
