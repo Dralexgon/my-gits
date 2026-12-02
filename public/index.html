@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My gits</title>
+  <link rel="icon" href="logo.svg" type="image/svg+xml">
+  <script>
+    // Theme before the first paint (no flash): saved choice, else the system.
+    (() => {
+      let saved = null;
+      try { saved = localStorage.getItem("theme"); } catch {}
+      document.documentElement.dataset.theme = saved || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    })();
+  </script>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main>
+    <header>
+      <div>
+        <h1 class="brand">My gits</h1>
+        <p id="subtitle">Every git repo on this PC, and what isn't safe on a remote yet.</p>
+      </div>
+      <div class="header-actions">
+        <button id="theme-toggle" class="btn btn-ghost" type="button">Theme</button>
+        <button id="fetch-all" class="btn btn-ghost" type="button" title="git fetch every repo that has a remote, to see what's new on the remotes">Fetch all</button>
+        <button id="rescan" class="btn btn-primary" type="button">Rescan</button>
+      </div>
+    </header>
+
+    <section class="stats" id="stats" aria-label="Filter by state"></section>
+
+    <div class="toolbar">
+      <label class="search">
+        <span class="visually-hidden">Search</span>
+        <input id="search" type="search" placeholder="Search a name, path, branch or remote…" autocomplete="off">
+      </label>
+      <label class="select">
+        <span>Sort</span>
+        <select id="sort">
+          <option value="attention">Needs attention first</option>
+          <option value="recent">Last commit</option>
+          <option value="name">Name</option>
+          <option value="path">Folder</option>
+        </select>
+      </label>
+      <label class="check">
+        <input id="hide-sub" type="checkbox">
+        <span>Hide submodules</span>
+      </label>
+    </div>
+
+    <p id="status" class="status" role="status">Scanning…</p>
+    <div id="groups"></div>
+
+    <footer>
+      <span id="scan-info"></span>
+      <span>Made by Dralexgon</span>
+    </footer>
+  </main>
+  <div id="toast" class="toast" role="status" hidden></div>
+</body>
+</html>
