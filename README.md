@@ -3,7 +3,7 @@
 A local page listing every git repo on this PC, including the ones with no remote, and what isn't
 safe on a remote yet.
 
-- Run `./run.sh` (or **▶ Start** on its card in [my-websites](https://github.com/Dralexgon/my-websites)), then open
+- Run `./run.sh` (or **▶ Start** on its card in [Alex's portal](https://github.com/Dralexgon/my-websites)), then open
   <http://localhost:8470>. Python standard library only, no build step.
 - It walks `~` for `.git` folders (skipping hidden folders, `node_modules`, venvs, `target`…, see
   the top of `server.py`) and adds each repo's linked worktrees. Scan other folders with
