@@ -62,7 +62,7 @@ body {
 button, input, select { font: inherit; color: inherit; }
 a { color: var(--accent); }
 
-main { max-width: 1040px; margin: 0 auto; padding: 48px 16px 64px; }
+main { max-width: 1640px; margin: 0 auto; padding: 48px clamp(16px, 3vw, 40px) 64px; } /* same width as the portal */
 
 .visually-hidden {
   position: absolute; width: 1px; height: 1px; overflow: hidden;
